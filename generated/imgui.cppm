@@ -1184,6 +1184,7 @@ namespace ImGui {
     using ImGui::IsItemClicked;
     using ImGui::IsItemDeactivated;
     using ImGui::IsItemDeactivatedAfterEdit;
+    using ImGui::IsItemDisabled;
     using ImGui::IsItemEdited;
     using ImGui::IsItemFocused;
     using ImGui::IsItemHovered;

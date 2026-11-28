@@ -182,6 +182,7 @@ export {
     using ::ImGuiLocKey_TableReset;
     using ::ImGuiLocKey_TableResetOrder;
     using ::ImGuiLocKey_TableResetVisibility;
+    using ::ImGuiLocKey_TableResetSizing;
     using ::ImGuiLocKey_WindowingMainMenuBar;
     using ::ImGuiLocKey_WindowingPopup;
     using ::ImGuiLocKey_WindowingUntitled;
@@ -599,6 +600,7 @@ export {
     using ::ImFontAtlasGetFontLoaderForStbTruetype;
 #endif
     using ::ImFontAtlasGetMouseCursorTexData;
+    using ::ImFontAtlasHeuristicShouldUseDefaultVectorFont;
     using ::ImFontAtlasPackAddRect;
     using ::ImFontAtlasPackDiscardRect;
     using ::ImFontAtlasPackGetRect;
@@ -623,6 +625,7 @@ export {
     using ::ImFontAtlasUpdateDrawListsSharedData;
     using ::ImFontAtlasUpdateDrawListsTextures;
     using ::ImFontAtlasUpdateNewFrame;
+    using ::ImFontBaked_BuildLoadGlyphAdvanceX;
     using ::ImFontCalcTextSizeEx;
     using ::ImFontCalcWordWrapPositionEx;
     using ::ImFormatString;
@@ -647,6 +650,7 @@ export {
     using ::ImMax;
     using ::ImMemdup;
     using ::ImMin;
+    using ::ImMod;
     using ::ImModPositive;
     using ::ImMul;
     using ::ImParseFormatFindEnd;
@@ -658,7 +662,9 @@ export {
     using ::ImPow;
     using ::ImQsort;
     using ::ImRotate;
+    using ::ImRoundPositive;
     using ::ImRoundPositive64;
+    using ::ImRoundSigned;
     using ::ImRoundSigned64;
     using ::ImRsqrt;
     using ::ImRsqrtPrecise;
@@ -819,6 +825,7 @@ namespace ImGui {
     using ImGui::FindBottomMostVisibleWindowWithinBeginStack;
     using ImGui::FindFrontMostVisibleChildWindow;
     using ImGui::FindHoveredWindowEx;
+    using ImGui::FindLatestInputEvent;
     using ImGui::FindOrCreateColumns;
     using ImGui::FindRenderedTextEnd;
     using ImGui::FindSettingsHandler;
@@ -958,7 +965,7 @@ namespace ImGui {
     using ImGui::RemoveContextHook;
     using ImGui::RemoveSettingsHandler;
     using ImGui::RenderArrow;
-    using ImGui::RenderArrowPointingAt;
+    using ImGui::RenderArrowEx;
     using ImGui::RenderBullet;
     using ImGui::RenderCheckMark;
     using ImGui::RenderColorComponentMarker;
@@ -1047,6 +1054,7 @@ namespace ImGui {
     using ImGui::TabItemBackground;
     using ImGui::TabItemCalcSize;
     using ImGui::TabItemEx;
+    using ImGui::TabItemIsContentsAppearing;
     using ImGui::TabItemLabelAndCloseButton;
     using ImGui::TabItemSpacing;
     using ImGui::TableAngledHeadersRowEx;
