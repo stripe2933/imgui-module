@@ -1,7 +1,9 @@
 cmake_minimum_required(VERSION 3.30)
 
 # Enable C++ standard library module.
-if (CMAKE_VERSION VERSION_GREATER_EQUAL "4.4.0")
+if (CMAKE_VERSION VERSION_GREATER_EQUAL "4.5.0")
+    # Do nothing; CMake 4.5 enables standard library module by defaults
+elseif (CMAKE_VERSION VERSION_GREATER_EQUAL "4.4.0")
     set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "f35a9ac6-8463-4d38-8eec-5d6008153e7d")
 elseif (CMAKE_VERSION VERSION_GREATER_EQUAL "4.3.0")
     set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "451f2fe2-a8a2-47c3-bc32-94786d8fc91b")
@@ -41,7 +43,10 @@ if (${Vulkan_FOUND})
             VULKAN_HPP_NO_TO_STRING
     )
     target_link_libraries(Vulkan_module PUBLIC Vulkan::Vulkan)
-    set_target_properties(Vulkan_module PROPERTIES CXX_MODULE_STD ON)
+
+    if (CMAKE_VERSION VERSION_LESS "4.5.0")
+        set_target_properties(Vulkan_module PROPERTIES CXX_MODULE_STD ON)
+    endif()
 
     add_library(Vulkan::module ALIAS Vulkan_module)
 endif()

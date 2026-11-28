@@ -41,4 +41,6 @@ target_link_libraries(glfw_vulkan PRIVATE
     imgui::glfw_vulkan_module
 )
 
-set_target_properties(glfw_vulkan PROPERTIES CXX_MODULE_STD ON)
+if (CMAKE_VERSION VERSION_LESS "4.5.0")
+    set_target_properties(glfw_vulkan PROPERTIES CXX_MODULE_STD ON)
+endif()
